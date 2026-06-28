@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #060a10;
+  --bg-raised: #0c121b;
+  --bg-input: #0e1520;
+  --bg-sidebar: #080d14;
+  --text: #e8edf2;
+  --text-dim: #8b97a6;
+  --text-faint: #525e6e;
+  --border: #1a2330;
+  --border-soft: #131a25;
+  --accent: #2ee6ff;
+  --accent-dim: rgba(46, 230, 255, 0.1);
+  --accent-border: rgba(46, 230, 255, 0.35);
+  --accent-glow: rgba(46, 230, 255, 0.25);
+  --success: #3ddc97;
+  --danger: #ff6b6b;
+
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font: 16px/1.5 var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(46, 230, 255, 0.06), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(46, 230, 255, 0.04), transparent 50%),
+    var(--bg);
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+code, pre {
+  font-family: var(--mono);
+}
+
+/* faint grid texture for the main column */
+.grid-texture {
+  background-image:
+    linear-gradient(rgba(46, 230, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 230, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+}
+
+@keyframes blink-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink-cursor 1s steps(1) infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg-enter {
+  animation: fade-up 0.25s ease-out;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 4px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink, .msg-enter {
+    animation: none !important;
+  }
+}
